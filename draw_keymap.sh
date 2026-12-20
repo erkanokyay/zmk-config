@@ -8,7 +8,7 @@ KEYMAP=config/sofle_choc_pro.keymap
 LAYOUT=boards/arm/sofle_choc_pro/sofle_choc_pro-layouts.dtsi
 
 # Inlined config for keymap-drawer
-CONFIG_FILE=$(mktemp --suffix=.yaml)
+CONFIG_FILE=$(mktemp)
 trap 'rm -f "$CONFIG_FILE"' EXIT
 cat << 'CFG' > "$CONFIG_FILE"
 parse_config:
