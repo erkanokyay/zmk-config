@@ -1,0 +1,51 @@
+name: Update keymap diagrams and docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - config/sofle_choc_pro.keymap
+      - boards/arm/sofle_choc_pro/sofle_choc_pro-layouts.dtsi
+      - docs/tastenplan.template.html
+      - draw_keymap.sh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keymap-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install librsvg and keymap-drawer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          python3 -m pip install --no-cache-dir keymap-drawer pyyaml
+
+      - name: Regenerate keymap images and tastenplan.html
+        run: ./draw_keymap.sh
+
+      - name: Commit updated diagrams and docs
+        run: |
+          if [[ -n "$(git status --porcelain img/ docs/tastenplan.html)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add img/ docs/tastenplan.html
+            git commit -m "chore: regenerate keymap images and tastenplan.html"
+            git push
+          else
+            echo "No diagram or documentation changes."
+          fi

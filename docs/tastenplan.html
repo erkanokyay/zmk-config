@@ -116,9 +116,7 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
   <p>LOWER und RAISE sind Halte-Tasten am Daumen. Beide zusammen ergeben ADJUST.</p>
   <div class="boards">
     <div class="board base"><h3>Basis</h3><p>WM liegt auf der Caps-Position. Die Daumen tragen ALT, CTRL und APP. Drehregler: links Lautstärke, rechts Scrollen.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene Basis" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-
-<g transform="translate(30, 0)" class="layer-Basis">
-
+<g transform="translate(30, 0)" class="layer-default">
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -367,9 +365,7 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
 </svg>
 </div></div>
     <div class="board"><h3>LOWER</h3><p>F-Tasten, Ziffern und Sonderzeichen. Die Caps-Position bleibt WM, damit WM + <kbd>=</kbd> funktioniert.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene LOWER" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-
-<g transform="translate(30, 0)" class="layer-LOWER">
-
+<g transform="translate(30, 0)" class="layer-lower">
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
@@ -614,43 +610,32 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
 </g>
 </svg>
 </div></div>
-    <div class="board raise"><h3>RAISE</h3><p>Pfeile auf H J K L, darüber Home, Bild ab, Bild auf und Ende. Die linke Hand hält dazu ALT, CTRL, Shift oder APP. Die obere Reihe wählt das Bluetooth-Profil.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene RAISE" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-
-<g transform="translate(30, 0)" class="layer-RAISE">
-
+    <div class="board raise"><h3>RAISE</h3><p>Pfeile auf H J K L, darüber Home, Bild ab, Bild auf und Ende. Die linke Hand hält dazu ALT, CTRL, Shift oder APP.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene RAISE" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(30, 0)" class="layer-raise">
 <g transform="translate(0, 56)">
-<g transform="translate(28, 49)" class="key keypos-0">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(28, 49)" class="key trans keypos-0">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(84, 49)" class="key keypos-1">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BT</tspan><tspan x="0" dy="1.2em">1</tspan>
-</text>
+<g transform="translate(84, 49)" class="key trans keypos-1">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(140, 35)" class="key keypos-2">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BT</tspan><tspan x="0" dy="1.2em">2</tspan>
-</text>
+<g transform="translate(140, 35)" class="key trans keypos-2">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(196, 28)" class="key keypos-3">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BT</tspan><tspan x="0" dy="1.2em">3</tspan>
-</text>
+<g transform="translate(196, 28)" class="key trans keypos-3">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(252, 35)" class="key keypos-4">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BT</tspan><tspan x="0" dy="1.2em">4</tspan>
-</text>
+<g transform="translate(252, 35)" class="key trans keypos-4">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(308, 41)" class="key keypos-5">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BT</tspan><tspan x="0" dy="1.2em">5</tspan>
-</text>
+<g transform="translate(308, 41)" class="key trans keypos-5">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(532, 41)" class="key trans keypos-6">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
@@ -780,20 +765,25 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(84, 217)" class="key keypos-37">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(84, 217)" class="key trans keypos-37">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(140, 203)" class="key keypos-38">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(140, 203)" class="key trans keypos-38">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(196, 196)" class="key keypos-39">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(196, 196)" class="key trans keypos-39">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(252, 203)" class="key keypos-40">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(252, 203)" class="key trans keypos-40">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(308, 209)" class="key keypos-41">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<g transform="translate(308, 209)" class="key trans keypos-41">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(364, 181)" class="key trans keypos-42">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
@@ -870,10 +860,8 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
 </g>
 </svg>
 </div></div>
-    <div class="board"><h3>ADJUST (LOWER + RAISE)</h3><p>Bluetooth, Beleuchtung sowie BOOT und RESET für beide Hälften.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene ADJUST" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-
-<g transform="translate(30, 0)" class="layer-ADJUST">
-
+    <div class="board"><h3>ADJUST (LOWER + RAISE)</h3><p>Bluetooth-Profile (BT 1–5), USB/BT-Umschalter, Beleuchtung sowie BOOT und RESET für beide Hälften.</p><div class="scroll"><svg viewBox="0 40 900 388" role="img" aria-label="Tastaturebene ADJUST" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(30, 0)" class="layer-adjust">
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -913,6 +901,7 @@ svg.keymap .held rect { fill: var(--wm-bg); stroke: var(--wm); }
 </g>
 <g transform="translate(532, 41)" class="key keypos-6">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<text x="0" y="0" class="key tap">USB/BT</text>
 </g>
 <g transform="translate(588, 35)" class="key keypos-7">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>

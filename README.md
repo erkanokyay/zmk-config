@@ -50,8 +50,8 @@ Da kompakte 58-Tasten-Tastaturen weniger Tasten haben als Standardtastaturen, we
 graph TD
     Base["0: DEFAULT (Basis-Ebene)<br>Buchstaben, Zahlen, Grundfunktionen"]
     Lower["1: LOWER<br>F-Tasten & Sonderzeichen"]
-    Raise["2: RAISE<br>Navigation, Bluetooth, Media"]
-    Adjust["3: ADJUST<br>RGB & Power-Management"]
+    Raise["2: RAISE<br>Navigation & Modifikatoren"]
+    Adjust["3: ADJUST<br>Bluetooth, USB/BT, RGB & Power"]
 
     Base -- "Halte LOWER (Linker Daumen)" --> Lower
     Base -- "Halte RAISE (Rechter Daumen)" --> Raise
@@ -63,14 +63,14 @@ graph TD
    - Zugriff auf **F1 bis F12**.
    - Alle Programmier- und Sonderzeichen (`!`, `@`, `#`, `$`, `%`, `{`, `}`, `[`, `]`, `\`, `|`, etc.).
 3. **Layer 2 (`raise`):** Wird aktiviert, indem Sie die Daumentaste **`RAISE` gedrückt halten**.
-   - **Bluetooth-Profile** (`BT1`–`BT5`).
    - **Navigation:** Pfeile auf `H J K L`, darüber `Home`, `PgDn`, `PgUp`, `End`. Dazu `Del` und `Backspace`.
    - **Modifikatoren für die linke Hand** auf `A S D F`: `ALT`, `CTRL`, `Shift`, `APP`.
    - `Caps Lock`, `Print Screen`, `Insert` und die Kontextmenü-Taste.
 4. **Layer 3 (`adjust` / Tri-Layer):** Aktiviert sich automatisch, wenn Sie **`LOWER` und `RAISE` gleichzeitig gedrückt halten**.
+   - **Bluetooth-Profile** (`BT1`–`BT5`), **`BTCLR`** und **`USB/BT`-Umschalter** (`OUT_TOG`) – sicher getrennt von `RAISE`, damit kein Fehltipp die Verbindung trennt.
    - Steuerung der RGB-Underglow-Beleuchtung (Farbe, Sättigung, Helligkeit, Effekte).
    - `EXTPWR` (Abschalten der Stromversorgung für maximale Akkulaufzeit).
-   - `BTCLR`, `BOOT` und `RESET`.
+   - `BOOT` und `RESET` für beide Hälften.
 
 ---
 
@@ -100,10 +100,10 @@ Jede Hälfte verfügt über einen klickbaren Drehregler mit folgenden Funktionen
 | **Links** | Drehen im Uhrzeigersinn | Alle Ebenen | **Lautstärke lauter** (`VOL+`) |
 | **Links** | Drehen gegen Uhrzeigersinn | Alle Ebenen | **Lautstärke leiser** (`VOL-`) |
 | **Links** | Taste / Klick | Alle Ebenen | **Stummschalten** (`MUTE`) |
-| **Rechts** | Drehen im Uhrzeigersinn | `default` | **Nach unten scrollen** (`Scroll Down`) |
-| **Rechts** | Drehen gegen Uhrzeigersinn | `default` | **Nach oben scrollen** (`Scroll Up`) |
-| **Rechts** | Drehen im Uhrzeigersinn | `lower` / `raise` | **Nächster Titel** (`NEXT`) |
-| **Rechts** | Drehen gegen Uhrzeigersinn | `lower` / `raise` | **Vorheriger Titel** (`PREV`) |
+| **Rechts** | Drehen im Uhrzeigersinn | `default` | **Nach unten scrollen** (Mausrad) |
+| **Rechts** | Drehen gegen Uhrzeigersinn | `default` | **Nach oben scrollen** (Mausrad) |
+| **Rechts** | Drehen im Uhrzeigersinn | `lower` / `raise` / `adjust` | **Nächster Titel** (`NEXT`) |
+| **Rechts** | Drehen gegen Uhrzeigersinn | `lower` / `raise` / `adjust` | **Vorheriger Titel** (`PREV`) |
 | **Rechts** | Taste / Klick | Alle Ebenen | **Wiedergabe / Pause** (`PLAY`) |
 
 ---
@@ -113,12 +113,13 @@ Jede Hälfte verfügt über einen klickbaren Drehregler mit folgenden Funktionen
 Die Tastatur kann mit bis zu **5 verschiedenen Geräten** (PC, Laptop, Tablet, Smartphone etc.) gekoppelt werden:
 
 #### Neues Gerät koppeln:
-1. Halten Sie die Daumentaste **`RAISE`** (oder `LOWER` + `RAISE`) gedrückt.
+1. Halten Sie **`LOWER` + `RAISE`** gleichzeitig gedrückt (`ADJUST`-Ebene).
 2. Drücken Sie eine der Profil-Tasten **`BT1` bis `BT5`** (Zahlenreihe oben links).
 3. Öffnen Sie an Ihrem Computer/Handy die Bluetooth-Einstellungen, suchen Sie nach **`Sofle Choc Pro`** und bestätigen Sie die Verbindung.
 
-#### Gerät wechseln:
-- Halten Sie `RAISE` gedrückt und tippen Sie das gewünschte Profil (`BT1` bis `BT5`) an. Die Tastatur verbindet sich sofort mit dem jeweiligen Gerät.
+#### Gerät wechseln & USB/Bluetooth umschalten:
+- Halten Sie `LOWER` + `RAISE` gedrückt und tippen Sie das gewünschte Profil (`BT1` bis `BT5`) an. Die Tastatur verbindet sich sofort mit dem jeweiligen Gerät.
+- Tippen Sie auf **`USB/BT`** (`OUT_TOG`, Taste `6` auf `ADJUST`), um zwischen USB- und Bluetooth-Ausgabe umzuschalten (praktisch, wenn die Tastatur per USB lädt, aber per Bluetooth tippen soll).
 
 #### Verbindungsprobleme beheben (Profil zurücksetzen):
 - Halten Sie `LOWER` + `RAISE` gedrückt und tippen Sie auf **`BTCLR`** (oben links). Dadurch wird die Kopplung des aktuell aktiven Profils gelöscht und kann neu eingerichtet werden.
@@ -149,8 +150,9 @@ Hier finden Sie eine verständliche Erklärung aller nicht selbsterklärenden Ta
 
 | Tastenbeschriftung | ZMK-Binding | Erklärung |
 | :--- | :--- | :--- |
-| **`BT1` – `BT5`** | `&bt BT_SEL 0..4` | Wählt Bluetooth-Profil 1 bis 5 aus (für 5 verschiedene Geräte). |
+| **`BT1` – `BT5`** | `&bt BT_SEL 0..4` | Wählt Bluetooth-Profil 1 bis 5 aus (für 5 verschiedene Geräte, auf `ADJUST`). |
 | **`BTCLR`** | `&bt BT_CLR` | Löscht die Bluetooth-Kopplungsdaten des aktuell ausgewählten Profils. |
+| **`USB/BT`** | `&out OUT_TOG` | Schaltet die Ausgabe zwischen USB und Bluetooth um (auf `ADJUST`). |
 | **`BOOT`** | `&bootloader` | Versetzt den Controller in den Bootloader-Modus zum Flashen neuer Firmware. |
 | **`RESET`** | `&sys_reset` | Führt einen Software-Neustart der Tastatur durch. |
 
@@ -245,6 +247,19 @@ GitHub Actions baut die Firmware automatisch bei jedem Push in dieses Repository
 
 ## ⚡ Firmware flashen (How to Flash)
 
+### Automatisch per Skript (Empfohlen)
+
+Das Skript [`flash.sh`](flash.sh) lädt automatisch das neueste Build-Artefakt von GitHub Actions (via `gh`), erkennt das `NICENANO`-Laufwerk auf Linux und macOS und führt dich durch beide Hälften:
+
+```bash
+./flash.sh              # Beide Hälften nacheinander (erst links, dann rechts)
+./flash.sh --left       # Nur linke Hälfte
+./flash.sh --right      # Nur rechte Hälfte
+./flash.sh --reset      # settings_reset-Firmware flashen
+```
+
+### Manuell
+
 1. Schließen Sie die **linke Hälfte** der Tastatur per USB-C-Kabel an Ihren Computer an.
 2. Versetzen Sie die Hälfte in den **Bootloader-Modus**:
    - Drücken Sie den physischen Reset-Taster auf dem Board **zweimal schnell hintereinander**, oder
@@ -259,13 +274,15 @@ GitHub Actions baut die Firmware automatisch bei jedem Push in dieses Repository
 
 ---
 
-## 🎨 Keymap-Grafiken generieren
+## 🎨 Keymap-Grafiken & Tastenplan generieren
 
-Sie können die visuellen Tastenbelegungs-Grafiken lokal mit dem Skript `draw_keymap.sh` aktualisieren.
+Die Grafiken (`img/*.png`) und die eingebetteten Tastatur-SVGs in [`docs/tastenplan.html`](docs/tastenplan.html) werden **automatisch per GitHub Action** (`.github/workflows/keymap-docs.yml`) aktualisiert, sobald sich `config/sofle_choc_pro.keymap` oder `docs/tastenplan.template.html` ändert.
+
+Sie können alles auch jederzeit lokal mit `draw_keymap.sh` neu erzeugen:
 
 ### Voraussetzungen
 Installieren Sie folgende Hilfsprogramme:
-- `uv` (oder `uvx`)
+- `uv` (oder `uvx` / `keymap-drawer` direkt im `PATH`)
 - `rsvg-convert` (Paket `librsvg`)
 - `python3` mit `pyyaml`
 
@@ -274,19 +291,24 @@ Installieren Sie folgende Hilfsprogramme:
 ./draw_keymap.sh
 ```
 
-Das Skript generiert die PNG-Dateien im Ordner `img/`:
+Das Skript generiert:
 - `img/keymap.png`: Gesamtübersicht aller Ebenen
 - `img/keymap-<layer>.png`: Diagramme der einzelnen Ebenen
+- `docs/tastenplan.html`: Aktualisierter Tastenplan aus `docs/tastenplan.template.html`
 
 ---
 
 ## 📁 Verzeichnisstruktur
 
-- `boards/arm/sofle_choc_pro/`: Hardware- und Board-Definitionen (DTS/DTSI, Pinbelegung).
-- `config/sofle_choc_pro.keymap`: Tastenbelegung (Keymap) und Layer-Definitionen.
-- `config/sofle_choc_pro.conf`: Feature- und Energiespar-Konfiguration (Bluetooth, Deep Sleep, etc.).
+- `boards/arm/sofle_choc_pro/`: Hardware- und Board-Definitionen (DTS/DTSI, Pinbelegung, Split-Akku-Proxy).
+- `config/sofle_choc_pro.keymap`: Tastenbelegung (Keymap) und Layer-Definitionen (Single Source of Truth).
+- `config/sofle_choc_pro.conf`: Feature- und Energiespar-Konfiguration (Pointing/Scroll, Deep Sleep, RGB-Auto-Off, BT-Sendeleistung).
 - `build.yaml`: GitHub Actions Build-Matrix-Datei.
-- `draw_keymap.sh`: Shell-Skript zur visuellen Keymap-Generierung.
-- `docs/tastenplan.html`: Erklärseite mit Rollen, Ebenen und Hotkeys für Linux und macOS.
+- `.github/workflows/build.yml`: Automatischer ZMK-Firmware-Build.
+- `.github/workflows/keymap-docs.yml`: Automatische Generierung von `img/` und `docs/tastenplan.html`.
+- `draw_keymap.sh`: Shell-Skript zur lokalen Generierung von Keymap-Grafiken und `docs/tastenplan.html`.
+- `flash.sh`: Interaktives Flash-Skript für Linux & macOS (lädt die neueste CI-Firmware via `gh`).
+- `docs/tastenplan.template.html`: HTML-Vorlage für den Tastenplan (Quelltext für Texte & Hotkeys).
+- `docs/tastenplan.html`: Generierte Erklärseite mit Rollen, Ebenen und Hotkeys für Linux und macOS.
 - `img/`: Generierte Keymap-Grafiken.
 
